@@ -484,6 +484,60 @@ a {
     gap: clamp(40px, 5vw, 72px) var(--gutter);
 }
 
+/* Older projects stay hidden until "Show more"; without JS they are all shown */
+.cards__toggle {
+    display: none;
+}
+
+.js .cards:not(.is-expanded) .card--extra {
+    display: none;
+}
+
+.js .cards:not(.is-expanded) .cards__toggle:not(.cards__toggle--less),
+.js .cards.is-expanded .cards__toggle--less {
+    display: block;
+}
+
+.cards__toggle--less {
+    grid-column: 1 / -1;
+}
+
+.cards__more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    padding: 0;
+    border: 1px dashed var(--line);
+    border-radius: 4px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.cards__more-note {
+    opacity: 0.7;
+}
+
+.cards__less {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.cards__more:hover,
+.cards__less:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
 .card {
     display: flex;
     flex-direction: column;
@@ -1216,6 +1270,60 @@ html:not(.js) .carousel__btns {
     color: var(--text-soft);
     font-size: 1rem;
     line-height: 1.65;
+}
+
+/* Project image viewer */
+.js .card__media img {
+    cursor: zoom-in;
+}
+
+.modal--image {
+    width: min(1280px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+}
+
+.lightbox__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lightbox__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.lightbox__count {
+    margin-right: 4px;
+}
+
+.modal--image.is-single [data-lightbox-dir],
+.modal--image.is-single .lightbox__count {
+    display: none;
+}
+
+.lightbox__figure {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+}
+
+.lightbox__figure img {
+    display: block;
+    width: 100%;
+    max-height: calc(100vh - 150px);
+    object-fit: contain;
+    background: var(--bg);
+}
+
+.lightbox__caption {
+    padding: 12px 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.875rem;
 }
 
 /* Open animation (JS adds .is-closing for the reverse) */

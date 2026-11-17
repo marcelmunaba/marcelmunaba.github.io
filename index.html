@@ -53,7 +53,7 @@
         <!-- Intro -->
         <section class="intro wrap">
             <div class="intro__text" data-reveal>
-                <p>I'm currently pursuing a Master's degree in Computer Science at the Technical University of Munich (TUM), where I aim to bridge the gap between AI and cybersecurity. Alongside my studies, I work in information security after prior IT and system administration experience, and I have also worked as a Swift developer and have startup experience.</p>
+                <p>I'm currently pursuing a Master's degree in Computer Science at the Technical University of Munich (TUM), where I aim to bridge the gap between AI and cybersecurity. Alongside my studies, I work in information security after prior IT and system administration experience, and I have also worked as a Swift developer and have experience working in a startup environment.</p>
                 <a class="btn" href="#contact">Let's get in touch <span class="btn__arrow" aria-hidden="true">→</span></a>
                 <div class="intro__stats">
                     <div class="stat">
@@ -96,8 +96,8 @@
                         <a href="#project-censorbot">censorbot</a>
                         <a href="#project-mahlzeit">mahlzeit</a>
                         <a href="#project-mori">mori</a>
-                        <a href="#project-swiftblogger">swiftblogger</a>
                         <a href="#project-slash-survivors">slash-survivors</a>
+                        <a href="#project-swiftblogger">swiftblogger</a>
                         <a href="#project-lu-zerlegung">lu-zerlegung</a>
                         <a href="#project-pengu-tic-tac-toe">pengu-tic-tac-toe</a>
                         <a href="#project-crossy-road">crossy-road</a>
@@ -131,14 +131,14 @@
                         <p class="job__date label">Dec 2025 — Present</p>
                     </div>
                     <ul class="job__list">
-                        <li>Designed and deployed a Python middleware that forwards Elastic SIEM alerts to the team&rsquo;s collaboration platform, automating security alert notifications.</li>
-                        <li>Develop automation scripts to tune pfSense firewall rules and reduce false positives, improving detection accuracy.</li>
+                        <li>Designed and deployed a Python middleware that forwards SIEM alerts to the team&rsquo;s chat, automating security alert notifications.</li>
+                        <li>Develop automation scripts to tune firewall rules and reduce false positives, improving detection accuracy.</li>
                     </ul>
                     <details class="job__more">
                         <summary class="label">+ 2 more</summary>
                         <ul class="job__list">
-                            <li>Triage Suricata IDS alerts and analyze suspicious activity.</li>
-                            <li>Investigate and report on security incidents, such as Microsoft Defender malware detections, contributing to incident response and remediation efforts.</li>
+                            <li>Triage IDS alerts and analyze suspicious activity.</li>
+                            <li>Investigate and report on security incidents, such as endpoint malware detections, contributing to incident response and remediation efforts.</li>
                         </ul>
                     </details>
                 </article>
@@ -179,7 +179,7 @@
         <!-- Projects -->
         <section class="section wrap" id="projects">
             <h2 class="section__title label">Selected projects</h2>
-            <ol class="cards">
+            <ol class="cards" id="projects-list">
                 <li class="card" id="project-benchbit" data-reveal>
                     <div class="card__media carousel" role="group" aria-roledescription="carousel" aria-label="BenchBit Explorer screenshots">
                         <div class="carousel__track" tabindex="0">
@@ -266,6 +266,30 @@
                     <h3 class="card__title">Mori</h3>
                     <p class="card__desc">A mobile Money Manager application written in Flutter. Designed to help users efficiently manage their finances with ease and convenience, whose main functionalities include bill splitting and comprehensive money management.</p>
                 </li>
+                <li class="card" id="project-slash-survivors" data-reveal>
+                    <div class="card__media carousel" role="group" aria-roledescription="carousel" aria-label="Slash Survivors screenshots">
+                        <div class="carousel__track" tabindex="0">
+                            <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><img src="assets/projects/slash-survivors/card.webp" width="1200" height="750" loading="lazy" alt="Slash Survivors title screen"></div>
+                            <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><img src="assets/projects/slash-survivors/card-2.webp" width="1200" height="750" loading="lazy" alt="Slash Survivors mode select"></div>
+                            <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><img src="assets/projects/slash-survivors/card-3.webp" width="1200" height="750" loading="lazy" alt="Slash Survivors gameplay"></div>
+                            <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><img src="assets/projects/slash-survivors/card-4.webp" width="1200" height="750" loading="lazy" alt="Slash Survivors gameplay, second screenshot"></div>
+                        </div>
+                        <div class="carousel__controls">
+                            <span class="carousel__count label">01 / 04</span>
+                            <span class="carousel__btns">
+                                <button class="carousel__btn" type="button" data-dir="-1" aria-label="Previous screenshot">←</button>
+                                <button class="carousel__btn" type="button" data-dir="1" aria-label="Next screenshot">→</button>
+                            </span>
+                        </div>
+                    </div>
+                    <p class="card__meta label"><span>06</span><span class="card__stack"><span class="stack__item"><i class="tech-icon tech-icon--godotengine" aria-hidden="true"></i>Godot</span><span class="stack__sep" aria-hidden="true">·</span><span class="stack__item">Game</span></span></p>
+                    <h3 class="card__title">Slash Survivors</h3>
+                    <p class="card__desc">Top-down pixel hack-and-slash with endless waves.</p>
+                    <p class="card__links label">
+                        <a href="slash-survivors-demo.html">Demo</a>
+                        <a href="https://marcelmunaba.itch.io/slash-survivors" target="_blank" rel="noopener noreferrer">Play on itch.io ↗</a>
+                    </p>
+                </li>
                 <li class="card" id="project-swiftblogger" data-reveal>
                     <div class="card__media carousel" role="group" aria-roledescription="carousel" aria-label="SwiftBlogger screenshots">
                         <div class="carousel__track" tabindex="0">
@@ -285,44 +309,26 @@
                             </span>
                         </div>
                     </div>
-                    <p class="card__meta label"><span>06</span><span class="card__stack"><span class="stack__item"><i class="tech-icon tech-icon--nodedotjs" aria-hidden="true"></i>Node.js</span><span class="stack__sep" aria-hidden="true">·</span><span class="stack__item"><i class="tech-icon tech-icon--postgresql" aria-hidden="true"></i>PostgreSQL</span></span></p>
+                    <p class="card__meta label"><span>07</span><span class="card__stack"><span class="stack__item"><i class="tech-icon tech-icon--nodedotjs" aria-hidden="true"></i>Node.js</span><span class="stack__sep" aria-hidden="true">·</span><span class="stack__item"><i class="tech-icon tech-icon--postgresql" aria-hidden="true"></i>PostgreSQL</span></span></p>
                     <h3 class="card__title">SwiftBlogger</h3>
                     <p class="card__desc">Blogging site with accounts, auth and post management.</p>
                     <p class="card__links label">
                         <a href="https://github.com/marcelmunaba/SwiftBlogger" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                     </p>
                 </li>
-                <li class="card" id="project-slash-survivors" data-reveal>
-                    <div class="card__media carousel" role="group" aria-roledescription="carousel" aria-label="Slash Survivors screenshots">
-                        <div class="carousel__track" tabindex="0">
-                            <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><img src="assets/projects/slash-survivors/card.webp" width="1200" height="750" loading="lazy" alt="Slash Survivors title screen"></div>
-                            <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><img src="assets/projects/slash-survivors/card-2.webp" width="1200" height="750" loading="lazy" alt="Slash Survivors mode select"></div>
-                            <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><img src="assets/projects/slash-survivors/card-3.webp" width="1200" height="750" loading="lazy" alt="Slash Survivors gameplay"></div>
-                            <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><img src="assets/projects/slash-survivors/card-4.webp" width="1200" height="750" loading="lazy" alt="Slash Survivors gameplay, second screenshot"></div>
-                        </div>
-                        <div class="carousel__controls">
-                            <span class="carousel__count label">01 / 04</span>
-                            <span class="carousel__btns">
-                                <button class="carousel__btn" type="button" data-dir="-1" aria-label="Previous screenshot">←</button>
-                                <button class="carousel__btn" type="button" data-dir="1" aria-label="Next screenshot">→</button>
-                            </span>
-                        </div>
-                    </div>
-                    <p class="card__meta label"><span>07</span><span class="card__stack"><span class="stack__item"><i class="tech-icon tech-icon--godotengine" aria-hidden="true"></i>Godot</span><span class="stack__sep" aria-hidden="true">·</span><span class="stack__item">Game</span></span></p>
-                    <h3 class="card__title">Slash Survivors</h3>
-                    <p class="card__desc">Top-down pixel hack-and-slash with endless waves.</p>
-                    <p class="card__links label">
-                        <a href="slash-survivors-demo.html">Demo</a>
-                        <a href="https://marcelmunaba.itch.io/slash-survivors" target="_blank" rel="noopener noreferrer">Play on itch.io ↗</a>
-                    </p>
+                <li class="cards__toggle">
+                    <button class="cards__more" type="button" aria-expanded="false" aria-controls="projects-list">
+                        <span class="cards__more-title label">+ Show more</span>
+                        <span class="cards__more-note label">3 older projects</span>
+                    </button>
                 </li>
-                <li class="card" id="project-lu-zerlegung" data-reveal>
+                <li class="card card--extra" id="project-lu-zerlegung" data-reveal>
                     <div class="card__media"><img src="assets/projects/lu-zerlegung/card.webp" width="1200" height="750" loading="lazy" alt="LU Zerlegung project report"></div>
                     <p class="card__meta label"><span>08</span><span class="card__stack"><span class="stack__item"><i class="tech-icon tech-icon--c" aria-hidden="true"></i>C</span><span class="stack__sep" aria-hidden="true">·</span><span class="stack__item">Group project</span></span></p>
                     <h3 class="card__title">LU Zerlegung</h3>
                     <p class="card__desc">LU matrix decomposition in C. The repo is private, so <a href="#" data-email-user="marcelmunaba" data-email-domain="gmail.com">email me</a> for details.</p>
                 </li>
-                <li class="card" id="project-pengu-tic-tac-toe" data-reveal>
+                <li class="card card--extra" id="project-pengu-tic-tac-toe" data-reveal>
                     <div class="card__media carousel" role="group" aria-roledescription="carousel" aria-label="Pengu Tic-Tac-Toe screenshots">
                         <div class="carousel__track" tabindex="0">
                             <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 2"><img src="assets/projects/pengu-tic-tac-toe/card.webp" width="1200" height="750" loading="lazy" alt="Pengu Tic-Tac-Toe game setup in the terminal"></div>
@@ -343,7 +349,7 @@
                         <a href="https://github.com/marcelmunaba/PenguTicTacToe" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                     </p>
                 </li>
-                <li class="card" id="project-crossy-road" data-reveal>
+                <li class="card card--extra" id="project-crossy-road" data-reveal>
                     <div class="card__media"><img src="assets/projects/crossy-road/card.webp" width="1200" height="750" loading="lazy" alt="Crossy Road gameplay"></div>
                     <p class="card__meta label"><span>10</span><span class="card__stack"><span class="stack__item"><i class="tech-icon tech-icon--python" aria-hidden="true"></i>Python</span><span class="stack__sep" aria-hidden="true">·</span><span class="stack__item">Pygame</span></span></p>
                     <h3 class="card__title">Crossy Road</h3>
@@ -351,6 +357,9 @@
                     <p class="card__links label">
                         <a href="https://github.com/marcelmunaba/CrossyRoad-Alpha" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                     </p>
+                </li>
+                <li class="cards__toggle cards__toggle--less">
+                    <button class="cards__less label" type="button" aria-expanded="true" aria-controls="projects-list">− Show less</button>
                 </li>
             </ol>
         </section>
@@ -509,6 +518,23 @@
                 <p>This thesis presents BenchBit, an automated benchmarking platform for PoW systems on high performance computing (HPC) infrastructure, along with a reusable analytical pipeline for correlation, Analysis of Variance (ANOVA), and Pareto analysis, aiding architects in moving from raw data to actionable design decisions.</p>
             </div>
         </div>
+    </dialog>
+
+    <!-- Project image viewer (filled by js/scripts.js) -->
+    <dialog class="modal modal--image" id="lightbox" aria-label="Project image">
+        <div class="modal__head label">
+            <span class="lightbox__title" data-lightbox-title></span>
+            <span class="lightbox__actions">
+                <span class="lightbox__count" data-lightbox-count></span>
+                <button type="button" class="modal__close" data-lightbox-dir="-1" aria-label="Previous image">←</button>
+                <button type="button" class="modal__close" data-lightbox-dir="1" aria-label="Next image">→</button>
+                <button type="button" class="modal__close" data-lightbox-close aria-label="Close image">Close ✕</button>
+            </span>
+        </div>
+        <figure class="lightbox__figure">
+            <img data-lightbox-img alt="">
+            <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
+        </figure>
     </dialog>
 
     <footer class="footer">

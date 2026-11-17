@@ -163,6 +163,47 @@ function setupMoreToggles() {
     });
 }
 
+// Projects "Show more": reveal the older projects in place, and do it automatically
+// when a link (e.g. the ls panel) points at one of them.
+function setupProjectsMore() {
+    const list = document.getElementById('projects-list');
+    const more = list && list.querySelector('.cards__more');
+    const less = list && list.querySelector('.cards__less');
+    if (!more || !less) return;
+    const firstExtra = list.querySelector('.card--extra');
+
+    const setExpanded = expanded => {
+        list.classList.toggle('is-expanded', expanded);
+        more.setAttribute('aria-expanded', String(expanded));
+        less.setAttribute('aria-expanded', String(expanded));
+    };
+    const hashTarget = () => {
+        const target = location.hash && document.getElementById(location.hash.slice(1));
+        return target && target.classList.contains('card--extra') ? target : null;
+    };
+    const reveal = () => {
+        const target = hashTarget();
+        if (target && !list.classList.contains('is-expanded')) {
+            setExpanded(true);
+            target.scrollIntoView();
+        }
+    };
+
+    more.addEventListener('click', () => {
+        setExpanded(true);
+        if (firstExtra) firstExtra.querySelector('a, button, [tabindex]')?.focus({ preventScroll: true });
+    });
+    less.addEventListener('click', () => {
+        setExpanded(false);
+        more.focus({ preventScroll: true });
+        more.scrollIntoView({ block: 'center' });
+        // Drop a hash pointing at a now-hidden card, so the ls link can reopen it
+        if (hashTarget()) history.replaceState(null, '', location.pathname + location.search);
+    });
+    window.addEventListener('hashchange', reveal);
+    reveal();
+}
+
 // Terminal panel: type out "whoami" once the panel comes into view, then print the answer.
 // Without JS or with reduced motion the full text is shown as written in the markup.
 function setupShell() {
@@ -248,13 +289,99 @@ function setupDialogs() {
     });
 }
 
+// Project images: click (or Enter/Space) opens a larger view; cards with several
+// screenshots can be stepped through with the arrows or the arrow keys.
+function setupLightbox() {
+    const dialog = document.getElementById('lightbox');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const img = dialog.querySelector('[data-lightbox-img]');
+    const title = dialog.querySelector('[data-lightbox-title]');
+    const count = dialog.querySelector('[data-lightbox-count]');
+    const caption = dialog.querySelector('[data-lightbox-caption]');
+    const pad = n => String(n).padStart(2, '0');
+    let images = [];
+    let index = 0;
+    let opener = null;
+
+    const show = i => {
+        index = (i + images.length) % images.length;
+        const source = images[index];
+        img.src = source.currentSrc || source.src;
+        img.alt = source.alt;
+        caption.textContent = source.alt;
+        count.textContent = pad(index + 1) + ' / ' + pad(images.length);
+    };
+
+    const open = (card, source) => {
+        images = [...card.querySelectorAll('.card__media img')];
+        title.textContent = card.querySelector('.card__title')?.textContent || '';
+        dialog.classList.toggle('is-single', images.length < 2);
+        opener = source;
+        show(images.indexOf(source));
+        dialog.showModal();
+        document.body.classList.add('has-modal');
+    };
+
+    const close = () => {
+        if (!dialog.open || dialog.classList.contains('is-closing')) return;
+        if (reduceMotion) {
+            dialog.close();
+            return;
+        }
+        dialog.classList.add('is-closing');
+        dialog.addEventListener('animationend', () => {
+            dialog.classList.remove('is-closing');
+            dialog.close();
+        }, { once: true });
+    };
+
+    document.querySelectorAll('.card').forEach(card => {
+        card.querySelectorAll('.card__media img').forEach(source => {
+            source.tabIndex = 0;
+            source.setAttribute('role', 'button');
+            source.setAttribute('aria-label', 'View larger: ' + source.alt);
+            source.addEventListener('click', () => open(card, source));
+            source.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    open(card, source);
+                }
+            });
+        });
+    });
+
+    dialog.querySelectorAll('[data-lightbox-dir]').forEach(button => {
+        button.addEventListener('click', () => show(index + Number(button.dataset.lightboxDir)));
+    });
+    dialog.querySelector('[data-lightbox-close]').addEventListener('click', close);
+    dialog.addEventListener('keydown', event => {
+        if (images.length < 2) return;
+        if (event.key === 'ArrowLeft') show(index - 1);
+        if (event.key === 'ArrowRight') show(index + 1);
+    });
+    dialog.addEventListener('cancel', event => {
+        event.preventDefault();
+        close();
+    });
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) close();
+    });
+    dialog.addEventListener('close', () => {
+        document.body.classList.remove('has-modal');
+        if (opener) opener.focus({ preventScroll: true });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     setupEmailLinks(document);
     setupCarousels();
     setupAccordions();
     setupMoreToggles();
+    setupProjectsMore();
     setupShell();
     setupDialogs();
+    setupLightbox();
     showLastUpdated(document.getElementById('updated'));
     setupReveal();
     setupTopbar();
