@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="courtside">
+<g>
+  <rect width="512" height="512" rx="112" fill="#10204a"/>
+  <g fill="none" stroke="#eef2fb" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 430L176 170H336L448 430Z"/>
+    <path d="M124 290H388" opacity=".6"/>
+    <path d="M256 170V290" opacity=".6"/>
+  </g>
+  <path d="M120 400C150 290 230 150 330 96" fill="none" stroke="#5ff09a" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26" transform="translate(0 0)"/>
+  <defs><clipPath id="b"><circle cx="372" cy="98" r="46"/></clipPath></defs>
+  <circle cx="372" cy="98" r="46" fill="#ffe63c"/>
+  <g clip-path="url(#b)" fill="none" stroke="#10204a" stroke-width="7" stroke-linecap="round" opacity=".85">
+    <path d="M338 60C362 84 362 116 338 140"/><path d="M416 56C392 80 392 116 416 140"/>
+  </g>
+</g>
+</svg>
