@@ -291,6 +291,7 @@ function setupDialogs() {
 
 // Project images: click (or Enter/Space) opens a larger view; cards with several
 // screenshots can be stepped through with the arrows or the arrow keys.
+// Images inside a link (the trailer slide) are left out: they go to their page.
 function setupLightbox() {
     const dialog = document.getElementById('lightbox');
     if (!dialog || typeof dialog.showModal !== 'function') return;
@@ -304,6 +305,8 @@ function setupLightbox() {
     let index = 0;
     let opener = null;
 
+    const zoomable = card => [...card.querySelectorAll('.card__media img')].filter(el => !el.closest('a'));
+
     const show = i => {
         index = (i + images.length) % images.length;
         const source = images[index];
@@ -314,7 +317,7 @@ function setupLightbox() {
     };
 
     const open = (card, source) => {
-        images = [...card.querySelectorAll('.card__media img')];
+        images = zoomable(card);
         title.textContent = card.querySelector('.card__title')?.textContent || '';
         dialog.classList.toggle('is-single', images.length < 2);
         opener = source;
@@ -337,7 +340,7 @@ function setupLightbox() {
     };
 
     document.querySelectorAll('.card').forEach(card => {
-        card.querySelectorAll('.card__media img').forEach(source => {
+        zoomable(card).forEach(source => {
             source.tabIndex = 0;
             source.setAttribute('role', 'button');
             source.setAttribute('aria-label', 'View larger: ' + source.alt);

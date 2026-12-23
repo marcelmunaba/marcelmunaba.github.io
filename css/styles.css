@@ -593,6 +593,48 @@ a {
     scroll-snap-align: start;
 }
 
+/* Slide that links to a demo video page */
+.carousel__video {
+    position: relative;
+    display: block;
+    height: 100%;
+}
+
+.carousel__video:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.carousel__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    background: rgba(12, 11, 9, 0.72);
+    color: var(--accent);
+    transform: translate(-50%, -50%);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.carousel__play::before {
+    content: "";
+    width: 18px;
+    height: 20px;
+    margin-left: 5px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.carousel__video:hover .carousel__play {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
 .carousel__controls {
     position: absolute;
     left: 12px;
@@ -1275,6 +1317,10 @@ html:not(.js) .carousel__btns {
 /* Project image viewer */
 .js .card__media img {
     cursor: zoom-in;
+}
+
+.js .carousel__video img {
+    cursor: pointer;
 }
 
 .modal--image {
